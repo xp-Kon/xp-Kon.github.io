@@ -3393,3 +3393,17 @@ body.celebrating .surprise-section { background: linear-gradient(180deg, rgba(25
   width: auto;
   height: auto;
 }
+
+/* 信纸正文：两段连续祝福，两端对齐满行，避免右侧参差 */
+.letter-inner .letter-flow {
+  text-align: justify;
+  text-align-last: justify;
+  text-justify: inter-ideograph;
+  -webkit-text-align-last: justify;
+  text-wrap: balance;
+  line-break: strict;
+  word-break: normal;
+  text-indent: 2em;
+  letter-spacing: .008em;
+}
+.letter-inner .letter-flow + .letter-flow { margin-top: 2px; }

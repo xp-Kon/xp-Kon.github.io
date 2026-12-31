@@ -1230,23 +1230,30 @@
     { tag: '上上签 · 自在', title: '自在如风', text: '愿你忙的时候有方向，闲的时候有热爱，做自己就很好！', yi: '做自己', ji: '比较' }
   ];
 
-  function joinPhrase(text) {
-    return text.split('').join('\u2060');
+  function protectWords(text, words) {
+    var sorted = words.slice().sort(function (a, b) { return b.length - a.length; });
+    var re = new RegExp(sorted.map(function (w) {
+      return w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }).join('|'), 'g');
+    var joiner = '\u2060';
+    var out = '', last = 0, m;
+    while ((m = re.exec(text))) {
+      out += text.slice(last, m.index) + m[0].split('').join(joiner);
+      last = re.lastIndex;
+    }
+    return out + text.slice(last);
   }
-  function joinPhrases(parts) {
-    return parts.map(joinPhrase).join('');
-  }
+
+  var FLOW_WORDS_A = ['新年快乐', '平安顺遂', '新的一年', '愿你', '所念', '皆暖', '所行', '坦途', '奔赴', '未来的路上', '永远好运', '一年比一年', '自由', '眼泪', '幸福', '世界辽阔', '祝你', '闪闪发光', '人生海海', '有岸有帆'];
+  var FLOW_WORDS_B = ['祝我们', '幸福', '好好吃饭', '时间', '想见', '就能', '见的人', '说走就走', '勇气', '四季如常', '安稳无忧', '美好的事物', '都会', '新年', '如约而至', '此刻', '来年', '都幸福', '你我', '共平安'];
+  var FLOW_TEXT_A = '新年快乐，平安顺遂！新的一年，愿你所念皆暖、所行皆坦途！愿你在奔赴未来的路上永远好运，一年比一年更自由，眼泪都为幸福而掉。世界辽阔，祝你闪闪发光；人生海海，祝你有岸有帆！';
+  var FLOW_TEXT_B = '祝我们都有幸福：有好好吃饭的时间，有想见就能见的人，有说走就走的勇气。愿四季如常，安稳无忧，美好的事物都会在新年里如约而至！此刻、来年，都幸福；新年、你我、共平安！！';
 
   var LETTER_BLOCKS = [
     { cls: 'letter-salute', text: '佳佳：' },
     { cls: 'letter-para', text: '展信佳。' },
-    { cls: 'letter-para', text: '新年快乐，平安顺遂！' },
-    { cls: 'letter-para', text: joinPhrases(['新的一年，', '愿你所念皆暖、', '所行皆坦途！']) },
-    { cls: 'letter-para', text: joinPhrases(['愿你在', '奔赴未来的路上', '永远好运，', '一年比一年更自由，', '眼泪都为幸福而掉。']) },
-    { cls: 'letter-para', text: joinPhrases(['世界辽阔，', '祝你闪闪发光；', '人生海海，祝你有岸有帆！']) },
-    { cls: 'letter-para', text: joinPhrases(['祝我们都有幸福：', '有好好吃饭的时间，', '有想见就能见的人，', '有说走就走的勇气。']) },
-    { cls: 'letter-para', text: joinPhrases(['愿四季如常，', '安稳无忧，', '美好的事物', '都会在新年里', '如约而至！']) },
-    { cls: 'letter-para', text: joinPhrases(['此刻、来年，都幸福；', '新年、你我、共平安！！']) },
+    { cls: 'letter-flow', text: protectWords(FLOW_TEXT_A, FLOW_WORDS_A) },
+    { cls: 'letter-flow', text: protectWords(FLOW_TEXT_B, FLOW_WORDS_B) },
     { cls: 'letter-sign', text: '一个希望你新年开心的人' },
     { cls: 'letter-date', text: '2026 年 12 月 31 日 · 夜' }
   ];
