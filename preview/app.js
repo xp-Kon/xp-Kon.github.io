@@ -1230,16 +1230,23 @@
     { tag: '上上签 · 自在', title: '自在如风', text: '愿你忙的时候有方向，闲的时候有热爱，做自己就很好！', yi: '做自己', ji: '比较' }
   ];
 
+  function joinPhrase(text) {
+    return text.split('').join('\u2060');
+  }
+  function joinPhrases(parts) {
+    return parts.map(joinPhrase).join('');
+  }
+
   var LETTER_BLOCKS = [
     { cls: 'letter-salute', text: '佳佳：' },
     { cls: 'letter-para', text: '展信佳。' },
     { cls: 'letter-para', text: '新年快乐，平安顺遂！' },
-    { cls: 'letter-para', text: '新的一年，愿你所念皆暖、所行皆坦途！' },
-    { cls: 'letter-para', text: '愿你在奔赴未来的路上永远好运，一年比一年更自由，眼泪都为幸福而掉。' },
-    { cls: 'letter-para', text: '世界辽阔，祝你闪闪发光；人生海海，祝你有岸有帆！' },
-    { cls: 'letter-para', text: '祝我们都有幸福：有好好吃饭的时间，有想见就能见的人，有说走就走的勇气。' },
-    { cls: 'letter-para', text: '愿四季如常，安稳无忧，美好的事物都会在新年里如约而至！' },
-    { cls: 'letter-para', text: '此刻、来年，都幸福；新年、你我、共平安！！' },
+    { cls: 'letter-para', text: joinPhrases(['新的一年，', '愿你所念皆暖、', '所行皆坦途！']) },
+    { cls: 'letter-para', text: joinPhrases(['愿你在', '奔赴未来的路上', '永远好运，', '一年比一年更自由，', '眼泪都为幸福而掉。']) },
+    { cls: 'letter-para', text: joinPhrases(['世界辽阔，', '祝你闪闪发光；', '人生海海，祝你有岸有帆！']) },
+    { cls: 'letter-para', text: joinPhrases(['祝我们都有幸福：', '有好好吃饭的时间，', '有想见就能见的人，', '有说走就走的勇气。']) },
+    { cls: 'letter-para', text: joinPhrases(['愿四季如常，', '安稳无忧，', '美好的事物', '都会在新年里', '如约而至！']) },
+    { cls: 'letter-para', text: joinPhrases(['此刻、来年，都幸福；', '新年、你我、共平安！！']) },
     { cls: 'letter-sign', text: '一个希望你新年开心的人' },
     { cls: 'letter-date', text: '2026 年 12 月 31 日 · 夜' }
   ];
@@ -1568,7 +1575,7 @@
       var textNode = document.createTextNode('');
       paragraphs[0].appendChild(textNode);
       paragraphs[0].appendChild(cursor);
-      var pIdx = 0, cIdx = 0;
+      var pIdx = 0, cIdx = 0, visibleTyped = 0;
 
       function step() {
         if (!typing) return;
@@ -1577,7 +1584,12 @@
           var ch = text.charAt(cIdx);
           textNode.nodeValue += ch;
           cIdx++;
-          if (cIdx % 2 === 0 && ch !== ' ') sound.typeTick();
+          while (cIdx < text.length && text.charAt(cIdx) === '\u2060') {
+            textNode.nodeValue += '\u2060';
+            cIdx++;
+          }
+          visibleTyped++;
+          if (visibleTyped % 2 === 0 && ch !== ' ') sound.typeTick();
           var delay = 44;
           if ('，、；：'.indexOf(ch) !== -1) delay += 90;
           else if ('。！？'.indexOf(ch) !== -1) delay += 180;

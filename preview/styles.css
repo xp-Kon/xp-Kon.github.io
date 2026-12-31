@@ -3324,3 +3324,72 @@ body.celebrating .surprise-section { background: linear-gradient(180deg, rgba(25
   .ny-fw3 { display: none; }
   .hero-card::before { border-radius: 22px; }
 }
+
+/* ============================================================
+   真机兼容修复（iOS / 微信 WebView）
+   ============================================================ */
+/* 九宫格：用正反面显示切换 + 2D 翻入，避免 button 内 3D 变换导致双面重叠 */
+.luck-cell {
+  perspective: none;
+  -webkit-perspective: none;
+}
+.luck-inner {
+  transform: none !important;
+  -webkit-transform: none !important;
+  transform-style: flat;
+  -webkit-transform-style: flat;
+  transition: none;
+}
+.luck-cell .luck-front { display: flex; }
+.luck-cell .luck-back {
+  display: none;
+  transform: none;
+  -webkit-transform: none;
+  -webkit-backface-visibility: visible;
+  backface-visibility: visible;
+}
+.luck-cell.is-flipped .luck-front { display: none; }
+.luck-cell.is-flipped .luck-back {
+  display: flex;
+  animation: luckCardFlipIn .42s cubic-bezier(.2, 1.1, .3, 1) both;
+  -webkit-animation: luckCardFlipIn .42s cubic-bezier(.2, 1.1, .3, 1) both;
+}
+@keyframes luckCardFlipIn {
+  0% { opacity: .35; transform: scaleX(.05) scale(.98); }
+  55% { opacity: 1; transform: scaleX(1.03) scale(1); }
+  100% { opacity: 1; transform: scaleX(1) scale(1); }
+}
+@-webkit-keyframes luckCardFlipIn {
+  0% { opacity: .35; -webkit-transform: scaleX(.05) scale(.98); }
+  55% { opacity: 1; -webkit-transform: scaleX(1.03) scale(1); }
+  100% { opacity: 1; -webkit-transform: scaleX(1) scale(1); }
+}
+
+/* 信纸：优化手机端可读宽度与中文换行 */
+.letter-inner p {
+  word-break: normal;
+  word-break: auto-phrase;
+}
+@media (max-width: 620px) {
+  .letter-card { padding-left: 9px; padding-right: 9px; }
+  .letter-paper::after { left: 15px; }
+  .letter-inner { padding: 4px 12px 0 23px; }
+  .letter-inner p {
+    font-size: 14px;
+    line-height: 1.96;
+    letter-spacing: .008em;
+    margin-bottom: 9px;
+  }
+  .letter-foot { padding: 0 14px 0; }
+}
+/* 翻牌正反面严格同尺寸绝对定位，确保居中且不重叠 */
+.luck-cell .luck-front,
+.luck-cell .luck-back {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: auto;
+  height: auto;
+}
