@@ -1271,7 +1271,7 @@
     { cls: 'letter-para', text: protectWords('愿四季如常，安稳无忧，美好的事物都会在新年里如约而至！', ['四季如常', '安稳无忧', '美好的事物', '都会', '如约而至']) },
     { cls: 'letter-para', text: protectWords('此刻、来年，都幸福；', ['此刻', '来年', '幸福']) },
     { cls: 'letter-para', text: protectWords('新年、你我、共胜意！', ['共胜意']) },
-    { cls: 'letter-sign', text: '一个希望你新年开心的人' },
+    { cls: 'letter-sign', text: '一个希望你永远开心的人' },
     { cls: 'letter-date', text: '2026 年 12 月 31 日 · 夜' }
   ];
 
@@ -2151,7 +2151,7 @@
 
       // 页脚
       drawDivider(1438, 290, .45);
-      textCenter('一个希望你新年开心的人', 1496, font(500, 27, true), 'rgba(255, 240, 218, .92)', { shadowBlur: 6, shadowOffsetY: 2 });
+      textCenter('一个希望你永远开心的人', 1496, font(500, 27, true), 'rgba(255, 240, 218, .92)', { shadowBlur: 6, shadowOffsetY: 2 });
       textCenter('2026 年 12 月 31 日 · 夜', 1534, font(500, 19, false), 'rgba(255, 226, 173, .72)', { shadowBlur: 4, shadowOffsetY: 1 });
 
       // 左下角小兔子
