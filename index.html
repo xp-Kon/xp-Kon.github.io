@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" href="./assets/icons/icon-180.png">
   <link rel="icon" href="./assets/icons/icon-192.png" sizes="192x192" type="image/png">
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="stylesheet" href="./styles.css?v=54">
+  <link rel="stylesheet" href="./styles.css?v=55">
 </head>
 <body>
   <a class="skip-link" href="#hero">跳到主要内容</a>
@@ -155,17 +155,17 @@
           <button class="mascot-wrap" id="mascotBtn" type="button" aria-label="摸摸小兔子，收下一句好运">
             <span class="mascot-halo" aria-hidden="true"></span>
             <span class="mascot-bubble" id="mascotBubble" aria-hidden="true"></span>
-            <svg class="mascot-svg" viewBox="0 0 260 236" role="img" aria-label="抱着星星的小兔子">
+            <svg class="mascot-svg" viewBox="0 0 260 236" role="img" aria-label="可爱的小兔子">
               <defs>
                 <linearGradient id="bunFur" x1="0" y1="0" x2=".35" y2="1">
                   <stop offset="0" stop-color="#fffefb"/>
                   <stop offset=".58" stop-color="#fdf2eb"/>
                   <stop offset="1" stop-color="#ecd5cd"/>
                 </linearGradient>
-                <radialGradient id="bunFace" cx=".38" cy=".3" r=".85">
+                <radialGradient id="bunFace" cx=".38" cy=".28" r=".88">
                   <stop offset="0" stop-color="#fffefc"/>
-                  <stop offset=".62" stop-color="#fdf0e9"/>
-                  <stop offset="1" stop-color="#ebd2ca"/>
+                  <stop offset=".58" stop-color="#fdf0e9"/>
+                  <stop offset="1" stop-color="#e9cec7"/>
                 </radialGradient>
                 <linearGradient id="bunEarIn" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0" stop-color="#ffe0e5"/>
@@ -186,85 +186,67 @@
                   <stop offset="0" stop-color="#ffb6c4"/>
                   <stop offset="1" stop-color="#e26d89"/>
                 </linearGradient>
-                <linearGradient id="bunStar" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#fffbd8"/>
-                  <stop offset=".42" stop-color="#ffe17d"/>
-                  <stop offset="1" stop-color="#e6a33a"/>
-                </linearGradient>
                 <linearGradient id="bunBow" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0" stop-color="#ffd5de"/>
                   <stop offset="1" stop-color="#ee8da6"/>
                 </linearGradient>
-                <filter id="bunGlow" x="-70%" y="-70%" width="240%" height="240%">
-                  <feGaussianBlur stdDeviation="4" result="b"/>
-                  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-                </filter>
+                <radialGradient id="bunAura" cx=".5" cy=".5" r=".5">
+                  <stop offset="0" stop-color="#fff1c7" stop-opacity=".72"/>
+                  <stop offset=".7" stop-color="#ffe3d2" stop-opacity=".22"/>
+                  <stop offset="1" stop-color="#ffe3d2" stop-opacity="0"/>
+                </radialGradient>
               </defs>
-              <ellipse cx="130" cy="221" rx="63" ry="8" fill="#5a3345" opacity=".13"/>
-              <path d="M174 198 C174 186 186 178 198 184 C210 182 218 192 214 201 C218 211 206 220 195 216 C184 221 172 213 174 198 Z" fill="url(#bunFur)" stroke="#7a5262" stroke-width="3"/>
-              <path d="M188 190 C195 187 204 190 207 196 M186 202 C192 207 201 209 208 206" fill="none" stroke="#c5a3a6" stroke-width="2" stroke-linecap="round" opacity=".55"/>
-              <path d="M105 139 C91 150 82 170 82 190 C82 208 100 218 130 218 C160 218 178 208 178 190 C178 170 169 150 155 139 Z" fill="url(#bunFur)" stroke="#7a5262" stroke-width="3.2"/>
-              <path d="M98 172 C88 184 87 202 97 212 M162 172 C172 184 173 202 163 212" fill="none" stroke="#c7a4a7" stroke-width="2.2" stroke-linecap="round" opacity=".5"/>
-              <path d="M118 158 C112 170 112 187 122 197 M142 158 C148 170 148 187 138 197" fill="none" stroke="#d3b3b3" stroke-width="2" stroke-linecap="round" opacity=".38"/>
-              <path d="M88 205 C88 198 100 194 112 198 C122 201 124 211 114 215 C102 219 88 215 88 205 Z" fill="url(#bunFur)" stroke="#7a5262" stroke-width="3"/>
-              <path d="M172 205 C172 198 160 194 148 198 C138 201 136 211 146 215 C158 219 172 215 172 205 Z" fill="url(#bunFur)" stroke="#7a5262" stroke-width="3"/>
-              <path d="M101 202 Q100 208 102 214 M107 201 Q107 208 108 213 M159 202 Q160 208 158 214 M153 201 Q153 208 152 213" fill="none" stroke="#7a5262" stroke-width="1.8" stroke-linecap="round" opacity=".45"/>
+              <circle cx="130" cy="156" r="120" fill="url(#bunAura)"/>
               <g class="mascot-ear ear-left">
-                <path d="M108 102 C99 86 83 57 75 32 C71 19 79 9 90 13 C103 18 117 53 125 92 Z" fill="url(#bunFur)" stroke="#7a5262" stroke-width="3.2" stroke-linejoin="round"/>
-                <path d="M110 91 C101 75 89 50 83 31 C81 23 85 18 91 21 C99 26 111 57 118 86 Z" fill="url(#bunEarIn)" opacity=".92"/>
-                <path d="M96 44 C92 37 88 32 85 30 M105 66 C102 58 98 51 94 47" fill="none" stroke="#ffe8ec" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>
+                <path d="M112 122 C104 106 86 70 70 32 C64 16 70 4 84 8 C100 12 124 58 136 104 Z" fill="url(#bunFur)" stroke="#7a5262" stroke-width="3.4" stroke-linejoin="round"/>
+                <path d="M113 112 C106 94 91 62 79 34 C75 22 79 15 88 18 C99 23 120 62 129 100 Z" fill="url(#bunEarIn)" opacity=".93"/>
+                <path d="M88 46 C83 38 78 32 74 29 M101 72 C97 62 92 53 87 47" fill="none" stroke="#ffe8ec" stroke-width="2" stroke-linecap="round" opacity=".72"/>
               </g>
               <g class="mascot-ear ear-right">
-                <path d="M152 102 C161 86 177 57 185 32 C189 19 181 9 170 13 C157 18 143 53 135 92 Z" fill="url(#bunFur)" stroke="#7a5262" stroke-width="3.2" stroke-linejoin="round"/>
-                <path d="M150 91 C159 75 171 50 177 31 C179 23 175 18 169 21 C161 26 149 57 142 86 Z" fill="url(#bunEarIn)" opacity=".92"/>
-                <path d="M164 44 C168 37 172 32 175 30 M155 66 C158 58 162 51 166 47" fill="none" stroke="#ffe8ec" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>
+                <path d="M148 122 C156 106 174 70 190 32 C196 16 190 4 176 8 C160 12 136 58 124 104 Z" fill="url(#bunFur)" stroke="#7a5262" stroke-width="3.4" stroke-linejoin="round"/>
+                <path d="M147 112 C154 94 169 62 181 34 C185 22 181 15 172 18 C161 23 140 62 131 100 Z" fill="url(#bunEarIn)" opacity=".93"/>
+                <path d="M172 46 C177 38 182 32 186 29 M159 72 C163 62 168 53 173 47" fill="none" stroke="#ffe8ec" stroke-width="2" stroke-linecap="round" opacity=".72"/>
               </g>
-              <path d="M130 68 C155 68 176 82 181 102 C184 114 182 127 175 137 C169 146 160 154 150 158 C143 161 137 163 130 163 C123 163 117 161 110 158 C100 154 91 146 85 137 C78 127 76 114 79 102 C84 82 105 68 130 68 Z" fill="url(#bunFace)" stroke="#7a5262" stroke-width="3.2"/>
-              <path d="M85 139 C76 140 74 146 80 148 C85 150 89 147 90 143 Z M175 139 C184 140 186 146 180 148 C175 150 171 147 170 143 Z" fill="url(#bunFur)" stroke="#7a5262" stroke-width="2.5" stroke-linejoin="round"/>
-              <path d="M177 112 C178 133 163 152 143 159 C158 149 169 133 170 113 Z" fill="#d8b7b5" opacity=".28"/>
-              <path d="M119 77 Q124 65 131 68 Q138 70 137 79 Q131 74 125 78 Z" fill="url(#bunFur)" stroke="#7a5262" stroke-width="2.4" stroke-linejoin="round"/>
-              <ellipse cx="90" cy="133" rx="16" ry="9" fill="url(#bunBlush)"/>
-              <ellipse cx="170" cy="133" rx="16" ry="9" fill="url(#bunBlush)"/>
+              <path d="M45 174 Q35 173 31 168 Q42 163 51 167 Z M215 174 Q225 173 229 168 Q218 163 209 167 Z" fill="url(#bunFur)" stroke="#7a5262" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M130 84 C164 84 194 98 212 124 C222 138 227 153 222 168 C216 189 198 207 174 218 C158 225 144 228 130 228 C116 228 102 225 86 218 C62 207 44 189 38 168 C33 153 38 138 48 124 C66 98 96 84 130 84 Z" fill="url(#bunFace)" stroke="#7a5262" stroke-width="3.4"/>
+              <path d="M215 142 C220 165 205 196 176 213 C194 195 204 166 203 143 Z" fill="#d8b7b5" opacity=".26"/>
+              <path d="M117 86 Q121 70 132 73 Q143 76 142 88 Q134 82 127 86 Q122 89 120 96 Z" fill="url(#bunFur)" stroke="#7a5262" stroke-width="2.6" stroke-linejoin="round"/>
+              <ellipse cx="64" cy="184" rx="23" ry="12.5" fill="url(#bunBlush)"/>
+              <ellipse cx="196" cy="184" rx="23" ry="12.5" fill="url(#bunBlush)"/>
+              <path d="M83 128 Q94 122 105 127 M155 127 Q166 122 177 128" fill="none" stroke="#b88998" stroke-width="2.4" stroke-linecap="round" opacity=".45"/>
               <g class="mascot-eye eye-left">
-                <ellipse cx="108" cy="114" rx="9.8" ry="12" fill="url(#bunEye)"/>
-                <path d="M100.8 119 Q108 125.5 115.2 119 Q111.4 122.8 108 122.8 Q104.6 122.8 100.8 119 Z" fill="#b97a5a" opacity=".58"/>
-                <ellipse cx="104.5" cy="107.8" rx="3.1" ry="3.5" fill="#fff"/>
-                <circle cx="111.4" cy="117.2" r="1.5" fill="#fff" opacity=".72"/>
-                <circle cx="106.2" cy="120.2" r="1" fill="#ffd9c2" opacity=".55"/>
-                <path d="M97.6 108.6 Q108 98.2 118.4 108.6" fill="none" stroke="#4a2b3a" stroke-width="2.4" stroke-linecap="round"/>
+                <ellipse cx="94" cy="151" rx="12.5" ry="15.5" fill="url(#bunEye)"/>
+                <path d="M84.6 158 Q94 167.5 103.4 158 Q98.4 163.5 94 163.5 Q89.6 163.5 84.6 158 Z" fill="#b97a5a" opacity=".58"/>
+                <ellipse cx="88.6" cy="143.4" rx="4" ry="4.5" fill="#fff"/>
+                <circle cx="98.2" cy="156.2" r="1.9" fill="#fff" opacity=".72"/>
+                <circle cx="91.6" cy="160.4" r="1.2" fill="#ffd9c2" opacity=".55"/>
+                <path d="M80.4 143.4 Q94 129.2 107.6 143.4" fill="none" stroke="#4a2b3a" stroke-width="2.8" stroke-linecap="round"/>
+                <path d="M82 137.4 Q76.6 134.6 74.4 130.4 M85 133.2 Q81 129.6 79.8 126" fill="none" stroke="#4a2b3a" stroke-width="2" stroke-linecap="round"/>
               </g>
               <g class="mascot-eye eye-right">
-                <ellipse cx="152" cy="114" rx="9.8" ry="12" fill="url(#bunEye)"/>
-                <path d="M144.8 119 Q152 125.5 159.2 119 Q155.4 122.8 152 122.8 Q148.6 122.8 144.8 119 Z" fill="#b97a5a" opacity=".58"/>
-                <ellipse cx="148.5" cy="107.8" rx="3.1" ry="3.5" fill="#fff"/>
-                <circle cx="155.4" cy="117.2" r="1.5" fill="#fff" opacity=".72"/>
-                <circle cx="150.2" cy="120.2" r="1" fill="#ffd9c2" opacity=".55"/>
-                <path d="M141.6 108.6 Q152 98.2 162.4 108.6" fill="none" stroke="#4a2b3a" stroke-width="2.4" stroke-linecap="round"/>
+                <ellipse cx="166" cy="151" rx="12.5" ry="15.5" fill="url(#bunEye)"/>
+                <path d="M156.6 158 Q166 167.5 175.4 158 Q170.4 163.5 166 163.5 Q161.6 163.5 156.6 158 Z" fill="#b97a5a" opacity=".58"/>
+                <ellipse cx="160.6" cy="143.4" rx="4" ry="4.5" fill="#fff"/>
+                <circle cx="170.2" cy="156.2" r="1.9" fill="#fff" opacity=".72"/>
+                <circle cx="163.6" cy="160.4" r="1.2" fill="#ffd9c2" opacity=".55"/>
+                <path d="M152.4 143.4 Q166 129.2 179.6 143.4" fill="none" stroke="#4a2b3a" stroke-width="2.8" stroke-linecap="round"/>
+                <path d="M178 137.4 Q183.4 134.6 185.6 130.4 M175 133.2 Q179 129.6 180.2 126" fill="none" stroke="#4a2b3a" stroke-width="2" stroke-linecap="round"/>
               </g>
-              <path d="M130 124 C135.4 124 139.4 127 139 131 C138.5 135 134 137 130 141 C126 137 121.5 135 121 131 C120.6 127 124.6 124 130 124 Z" fill="url(#bunNose)"/>
-              <ellipse cx="127.4" cy="127.4" rx="2" ry="1.2" fill="#fff" opacity=".55"/>
-              <path d="M130 141 Q130 148 123.5 150 Q118.4 151.2 116.4 148 M130 141 Q130 148 136.5 150 Q141.6 151.2 143.6 148" fill="none" stroke="#8b4b60" stroke-width="2.4" stroke-linecap="round"/>
-              <path d="M104 136 Q88 132 74 133 M103 140 Q86 140 71 143 M104 144 Q88 148 76 153 M156 136 Q172 132 186 133 M157 140 Q174 140 189 143 M156 144 Q172 148 184 153" fill="none" stroke="#b07f90" stroke-width="1.25" stroke-linecap="round" opacity=".5"/>
+              <path d="M130 163 C137 163 143 167 142 173 C141 178 135 181 130 186 C125 181 119 178 118 173 C117 167 123 163 130 163 Z" fill="url(#bunNose)"/>
+              <ellipse cx="126.5" cy="168.2" rx="2.8" ry="1.6" fill="#fff" opacity=".58"/>
+              <path d="M130 186 Q130 195 121 198.5 Q114 200.6 111.4 196.4 M130 186 Q130 195 139 198.5 Q146 200.6 148.6 196.4" fill="none" stroke="#8b4b60" stroke-width="2.8" stroke-linecap="round"/>
+              <path d="M56 177 Q38 171 18 171 M55 183 Q34 181 12 182 M56 190 Q38 192 20 197 M204 177 Q222 171 242 171 M205 183 Q226 181 248 182 M204 190 Q222 192 240 197" fill="none" stroke="#b07f90" stroke-width="1.45" stroke-linecap="round" opacity=".55"/>
               <g>
-                <path d="M96 80 C85 70 75 74 76 82 C77 90 88 90 96 84 Z" fill="url(#bunBow)" stroke="#9c5a6d" stroke-width="2"/>
-                <path d="M96 80 C107 70 117 74 116 82 C115 90 104 90 96 84 Z" fill="url(#bunBow)" stroke="#9c5a6d" stroke-width="2"/>
-                <path d="M93 86 L86 97 L92 94 Z M99 86 L106 96 L100 94 Z" fill="url(#bunBow)" stroke="#9c5a6d" stroke-width="1.8" stroke-linejoin="round"/>
-                <circle cx="96" cy="82.5" r="4" fill="#ffe3e8" stroke="#9c5a6d" stroke-width="1.8"/>
-                <circle cx="96" cy="82.5" r="1.4" fill="#ffd76a"/>
+                <path d="M86 110 C70 96 54 102 56 113 C58 124 74 123 86 115 Z" fill="url(#bunBow)" stroke="#9c5a6d" stroke-width="2.4"/>
+                <path d="M86 110 C102 96 118 102 116 113 C114 124 98 123 86 115 Z" fill="url(#bunBow)" stroke="#9c5a6d" stroke-width="2.4"/>
+                <path d="M82 118 L72 136 L82 129 Z M90 118 L101 134 L93 129 Z" fill="url(#bunBow)" stroke="#9c5a6d" stroke-width="2.1" stroke-linejoin="round"/>
+                <circle cx="86" cy="113" r="5.5" fill="#ffe3e8" stroke="#9c5a6d" stroke-width="2.1"/>
+                <circle cx="86" cy="113" r="2" fill="#ffd76a"/>
               </g>
-              <path d="M106 148 C94 157 95 172 105 181 C111 186 120 184 122 177 C115 174 111 164 120 154 Z" fill="url(#bunFur)" stroke="#7a5262" stroke-width="3" stroke-linejoin="round"/>
-              <path d="M154 148 C166 157 165 172 155 181 C149 186 140 184 138 177 C145 174 149 164 140 154 Z" fill="url(#bunFur)" stroke="#7a5262" stroke-width="3" stroke-linejoin="round"/>
-              <g class="mascot-star">
-                <path d="M130 146 L136.8 162.7 L154.7 164 L140.9 175.6 L145.3 193 L130 183.5 L114.7 193 L119.1 175.6 L105.3 164 L123.2 162.7 Z" fill="url(#bunStar)" stroke="#9a6a35" stroke-width="2.6" stroke-linejoin="round" filter="url(#bunGlow)"/>
-                <ellipse cx="125.5" cy="167" rx="4" ry="2.2" fill="#fff" opacity=".55" transform="rotate(-25 125.5 167)"/>
-              </g>
-              <ellipse cx="112" cy="183" rx="13" ry="9.4" transform="rotate(-22 112 183)" fill="url(#bunFur)" stroke="#7a5262" stroke-width="2.8"/>
-              <ellipse cx="148" cy="183" rx="13" ry="9.4" transform="rotate(22 148 183)" fill="url(#bunFur)" stroke="#7a5262" stroke-width="2.8"/>
-              <path d="M107 179 Q110 183 113 186 M153 179 Q150 183 147 186" fill="none" stroke="#7a5262" stroke-width="1.7" stroke-linecap="round" opacity=".45"/>
-              <path class="twinkle t1" d="M42 80 l4.5 11 11 4.5 -11 4.5 -4.5 11 -4.5 -11 -11 -4.5 11 -4.5z" fill="#ffd76a"/>
-              <path class="twinkle t2" d="M221 82 l3.5 8.5 8.5 3.5 -8.5 3.5 -3.5 8.5 -3.5 -8.5 -8.5 -3.5 8.5 -3.5z" fill="#b7a4ff"/>
-              <circle cx="217" cy="184" r="2.2" fill="#ffe7a4" class="twinkle"/>
-              <circle cx="53" cy="162" r="1.7" fill="#ffc2d0" class="twinkle t2"/>
+              <path class="twinkle t1" d="M22 77 l4.5 11 11 4.5 -11 4.5 -4.5 11 -4.5 -11 -11 -4.5 11 -4.5z" fill="#ffd76a"/>
+              <path class="twinkle t2" d="M239 92 l3.5 8.5 8.5 3.5 -8.5 3.5 -3.5 8.5 -3.5 -8.5 -8.5 -3.5 8.5 -3.5z" fill="#b7a4ff"/>
+              <circle cx="240" cy="173" r="3" fill="#ffe7a4" class="twinkle"/>
+              <circle cx="24" cy="147" r="2.2" fill="#ffc2d0" class="twinkle t2"/>
             </svg>
             <span class="mascot-note">2027 冲呀！</span>
           </button>
@@ -330,10 +312,10 @@
                   <stop offset=".58" stop-color="#fdf2eb"/>
                   <stop offset="1" stop-color="#ecd5cd"/>
                 </linearGradient>
-                <radialGradient id="chrFace" cx=".38" cy=".3" r=".85">
+                <radialGradient id="chrFace" cx=".38" cy=".28" r=".88">
                   <stop offset="0" stop-color="#fffefc"/>
-                  <stop offset=".62" stop-color="#fdf0e9"/>
-                  <stop offset="1" stop-color="#ebd2ca"/>
+                  <stop offset=".58" stop-color="#fdf0e9"/>
+                  <stop offset="1" stop-color="#e9cec7"/>
                 </radialGradient>
                 <linearGradient id="chrEarIn" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0" stop-color="#ffe0e5"/>
@@ -341,88 +323,62 @@
                   <stop offset="1" stop-color="#ee8fa7"/>
                 </linearGradient>
                 <radialGradient id="chrBlush" cx=".5" cy=".5" r=".5">
-                  <stop offset="0" stop-color="#ff9bb1" stop-opacity=".7"/>
-                  <stop offset=".6" stop-color="#ffb6c5" stop-opacity=".3"/>
+                  <stop offset="0" stop-color="#ff9bb1" stop-opacity=".72"/>
+                  <stop offset=".6" stop-color="#ffb6c5" stop-opacity=".32"/>
                   <stop offset="1" stop-color="#ffb6c5" stop-opacity="0"/>
                 </radialGradient>
                 <linearGradient id="chrNose" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0" stop-color="#ffb6c4"/>
                   <stop offset="1" stop-color="#e26d89"/>
                 </linearGradient>
-                <linearGradient id="chrStar" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#fffbd8"/>
-                  <stop offset=".42" stop-color="#ffe17d"/>
-                  <stop offset="1" stop-color="#e6a33a"/>
-                </linearGradient>
                 <linearGradient id="chrBow" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0" stop-color="#ffd5de"/>
                   <stop offset="1" stop-color="#ee8da6"/>
                 </linearGradient>
-                <filter id="chrGlow" x="-70%" y="-70%" width="240%" height="240%">
-                  <feGaussianBlur stdDeviation="4" result="b"/>
-                  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-                </filter>
               </defs>
-              <ellipse cx="130" cy="221" rx="63" ry="8" fill="#000" opacity=".14"/>
-              <path d="M174 198 C174 186 186 178 198 184 C210 182 218 192 214 201 C218 211 206 220 195 216 C184 221 172 213 174 198 Z" fill="url(#chrFur)" stroke="#7a5262" stroke-width="3"/>
-              <path d="M188 190 C195 187 204 190 207 196 M186 202 C192 207 201 209 208 206" fill="none" stroke="#c5a3a6" stroke-width="2" stroke-linecap="round" opacity=".55"/>
-              <path d="M105 139 C91 150 82 170 82 190 C82 208 100 218 130 218 C160 218 178 208 178 190 C178 170 169 150 155 139 Z" fill="url(#chrFur)" stroke="#7a5262" stroke-width="3.2"/>
-              <path d="M98 172 C88 184 87 202 97 212 M162 172 C172 184 173 202 163 212" fill="none" stroke="#c7a4a7" stroke-width="2.2" stroke-linecap="round" opacity=".5"/>
-              <path d="M118 158 C112 170 112 187 122 197 M142 158 C148 170 148 187 138 197" fill="none" stroke="#d3b3b3" stroke-width="2" stroke-linecap="round" opacity=".38"/>
-              <path d="M88 205 C88 198 100 194 112 198 C122 201 124 211 114 215 C102 219 88 215 88 205 Z" fill="url(#chrFur)" stroke="#7a5262" stroke-width="3"/>
-              <path d="M172 205 C172 198 160 194 148 198 C138 201 136 211 146 215 C158 219 172 215 172 205 Z" fill="url(#chrFur)" stroke="#7a5262" stroke-width="3"/>
-              <path d="M101 202 Q100 208 102 214 M107 201 Q107 208 108 213 M159 202 Q160 208 158 214 M153 201 Q153 208 152 213" fill="none" stroke="#7a5262" stroke-width="1.8" stroke-linecap="round" opacity=".45"/>
               <g class="mascot-ear ear-left">
-                <path d="M108 102 C99 86 82 56 73 30 C69 17 78 7 89 11 C102 16 117 52 125 92 Z" fill="url(#chrFur)" stroke="#7a5262" stroke-width="3.2" stroke-linejoin="round"/>
-                <path d="M110 91 C101 75 88 49 81 29 C79 21 84 16 90 19 C98 24 111 56 118 86 Z" fill="url(#chrEarIn)" opacity=".92"/>
-                <path d="M94 42 C90 35 86 30 83 28 M104 64 C101 56 97 49 93 45" fill="none" stroke="#ffe8ec" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>
+                <path d="M112 122 C103 105 84 68 67 30 C61 14 68 2 82 6 C98 10 123 57 136 104 Z" fill="url(#chrFur)" stroke="#7a5262" stroke-width="3.4" stroke-linejoin="round"/>
+                <path d="M113 112 C105 93 89 60 77 32 C73 20 78 13 87 16 C98 21 120 61 129 100 Z" fill="url(#chrEarIn)" opacity=".93"/>
+                <path d="M86 44 C81 36 76 30 72 27 M99 70 C95 60 90 51 85 45" fill="none" stroke="#ffe8ec" stroke-width="2" stroke-linecap="round" opacity=".72"/>
               </g>
               <g class="mascot-ear ear-right">
-                <path d="M152 102 C161 86 178 56 187 30 C191 17 182 7 171 11 C158 16 143 52 135 92 Z" fill="url(#chrFur)" stroke="#7a5262" stroke-width="3.2" stroke-linejoin="round"/>
-                <path d="M150 91 C159 75 172 49 179 29 C181 21 176 16 170 19 C162 24 149 56 142 86 Z" fill="url(#chrEarIn)" opacity=".92"/>
-                <path d="M166 42 C170 35 174 30 177 28 M156 64 C159 56 163 49 167 45" fill="none" stroke="#ffe8ec" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>
+                <path d="M148 122 C157 105 176 68 193 30 C199 14 192 2 178 6 C162 10 137 57 124 104 Z" fill="url(#chrFur)" stroke="#7a5262" stroke-width="3.4" stroke-linejoin="round"/>
+                <path d="M147 112 C155 93 171 60 183 32 C187 20 182 13 173 16 C162 21 140 61 131 100 Z" fill="url(#chrEarIn)" opacity=".93"/>
+                <path d="M174 44 C179 36 184 30 188 27 M161 70 C165 60 170 51 175 45" fill="none" stroke="#ffe8ec" stroke-width="2" stroke-linecap="round" opacity=".72"/>
               </g>
-              <path d="M130 68 C155 68 176 82 181 102 C184 114 182 127 175 137 C169 146 160 154 150 158 C143 161 137 163 130 163 C123 163 117 161 110 158 C100 154 91 146 85 137 C78 127 76 114 79 102 C84 82 105 68 130 68 Z" fill="url(#chrFace)" stroke="#7a5262" stroke-width="3.2"/>
-              <path d="M85 139 C76 140 74 146 80 148 C85 150 89 147 90 143 Z M175 139 C184 140 186 146 180 148 C175 150 171 147 170 143 Z" fill="url(#chrFur)" stroke="#7a5262" stroke-width="2.5" stroke-linejoin="round"/>
-              <path d="M177 112 C178 133 163 152 143 159 C158 149 169 133 170 113 Z" fill="#d8b7b5" opacity=".28"/>
-              <path d="M119 77 Q124 65 131 68 Q138 70 137 79 Q131 74 125 78 Z" fill="url(#chrFur)" stroke="#7a5262" stroke-width="2.4" stroke-linejoin="round"/>
-              <ellipse cx="90" cy="135" rx="17" ry="9.5" fill="url(#chrBlush)"/>
-              <ellipse cx="170" cy="135" rx="17" ry="9.5" fill="url(#chrBlush)"/>
+              <path d="M45 174 Q35 173 31 168 Q42 163 51 167 Z M215 174 Q225 173 229 168 Q218 163 209 167 Z" fill="url(#chrFur)" stroke="#7a5262" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M130 84 C164 84 194 98 212 124 C222 138 227 153 222 168 C216 189 198 207 174 218 C158 225 144 228 130 228 C116 228 102 225 86 218 C62 207 44 189 38 168 C33 153 38 138 48 124 C66 98 96 84 130 84 Z" fill="url(#chrFace)" stroke="#7a5262" stroke-width="3.4"/>
+              <path d="M215 142 C220 165 205 196 176 213 C194 195 204 166 203 143 Z" fill="#d8b7b5" opacity=".26"/>
+              <path d="M117 86 Q121 70 132 73 Q143 76 142 88 Q134 82 127 86 Q122 89 120 96 Z" fill="url(#chrFur)" stroke="#7a5262" stroke-width="2.6" stroke-linejoin="round"/>
+              <ellipse cx="64" cy="184" rx="24" ry="13" fill="url(#chrBlush)"/>
+              <ellipse cx="196" cy="184" rx="24" ry="13" fill="url(#chrBlush)"/>
               <g class="mascot-eye eye-left">
-                <path d="M98 116 Q108 102 118 116" fill="none" stroke="#3f2430" stroke-width="4.6" stroke-linecap="round"/>
-                <path d="M99.5 104 Q94.8 101.5 93.4 98.6" fill="none" stroke="#3f2430" stroke-width="2" stroke-linecap="round"/>
+                <path d="M78 151 Q93 131 108 151" fill="none" stroke="#3f2430" stroke-width="5.2" stroke-linecap="round"/>
+                <path d="M80 141 Q74 138 71 133 M84 136 Q79.4 132.4 77.6 128" fill="none" stroke="#3f2430" stroke-width="2.2" stroke-linecap="round"/>
               </g>
               <g class="mascot-eye eye-right">
-                <path d="M142 116 Q152 102 162 116" fill="none" stroke="#3f2430" stroke-width="4.6" stroke-linecap="round"/>
-                <path d="M160.5 104 Q165.2 101.5 166.6 98.6" fill="none" stroke="#3f2430" stroke-width="2" stroke-linecap="round"/>
+                <path d="M152 151 Q167 131 182 151" fill="none" stroke="#3f2430" stroke-width="5.2" stroke-linecap="round"/>
+                <path d="M180 141 Q186 138 189 133 M176 136 Q180.6 132.4 182.4 128" fill="none" stroke="#3f2430" stroke-width="2.2" stroke-linecap="round"/>
               </g>
-              <path d="M100 96 Q108 91 116 96 M144 96 Q152 91 160 96" fill="none" stroke="#b88998" stroke-width="2.2" stroke-linecap="round" opacity=".45"/>
-              <path d="M130 123 C135.5 123 139.5 126 139 130 C138.5 134 134 136 130 140 C126 136 121.5 134 121 130 C120.5 126 124.5 123 130 123 Z" fill="url(#chrNose)"/>
-              <ellipse cx="127.4" cy="126.4" rx="2" ry="1.2" fill="#fff" opacity=".55"/>
-              <path d="M114 143 Q130 149 146 143 Q143 160 130 163 Q117 160 114 143 Z" fill="#a63856" stroke="#6d3a4a" stroke-width="2.6" stroke-linejoin="round"/>
-              <path d="M124 144.5 Q130 146.8 136 144.5 L135 150.5 Q130 151.8 125 150.5 Z" fill="#fffaf7"/>
-              <ellipse cx="130" cy="158.5" rx="6.2" ry="3.6" fill="#ff9bb0"/>
-              <path d="M104 136 Q88 132 74 133 M103 140 Q86 140 71 143 M104 144 Q88 148 76 153 M156 136 Q172 132 186 133 M157 140 Q174 140 189 143 M156 144 Q172 148 184 153" fill="none" stroke="#b07f90" stroke-width="1.25" stroke-linecap="round" opacity=".5"/>
+              <path d="M82 122 Q93 115 104 121 M156 121 Q167 115 178 122" fill="none" stroke="#b88998" stroke-width="2.4" stroke-linecap="round" opacity=".45"/>
+              <path d="M130 161 C137 161 143 165 142 171 C141 176 135 179 130 184 C125 179 119 176 118 171 C117 165 123 161 130 161 Z" fill="url(#chrNose)"/>
+              <ellipse cx="126.5" cy="166.2" rx="2.8" ry="1.6" fill="#fff" opacity=".58"/>
+              <path d="M108 189 Q130 198 152 189 Q148 213 130 216 Q112 213 108 189 Z" fill="#a63856" stroke="#6d3a4a" stroke-width="2.8" stroke-linejoin="round"/>
+              <path d="M121 191 Q130 194 139 191 L138 200.5 Q130 202.5 122 200.5 Z" fill="#fffaf7"/>
+              <ellipse cx="130" cy="211" rx="8" ry="4.6" fill="#ff9bb0"/>
+              <path d="M56 177 Q38 171 18 171 M55 183 Q34 181 12 182 M56 190 Q38 192 20 197 M204 177 Q222 171 242 171 M205 183 Q226 181 248 182 M204 190 Q222 192 240 197" fill="none" stroke="#b07f90" stroke-width="1.45" stroke-linecap="round" opacity=".55"/>
               <g>
-                <path d="M96 80 C85 70 75 74 76 82 C77 90 88 90 96 84 Z" fill="url(#chrBow)" stroke="#9c5a6d" stroke-width="2"/>
-                <path d="M96 80 C107 70 117 74 116 82 C115 90 104 90 96 84 Z" fill="url(#chrBow)" stroke="#9c5a6d" stroke-width="2"/>
-                <path d="M93 86 L86 97 L92 94 Z M99 86 L106 96 L100 94 Z" fill="url(#chrBow)" stroke="#9c5a6d" stroke-width="1.8" stroke-linejoin="round"/>
-                <circle cx="96" cy="82.5" r="4" fill="#ffe3e8" stroke="#9c5a6d" stroke-width="1.8"/>
-                <circle cx="96" cy="82.5" r="1.4" fill="#ffd76a"/>
+                <path d="M86 110 C70 96 54 102 56 113 C58 124 74 123 86 115 Z" fill="url(#chrBow)" stroke="#9c5a6d" stroke-width="2.4"/>
+                <path d="M86 110 C102 96 118 102 116 113 C114 124 98 123 86 115 Z" fill="url(#chrBow)" stroke="#9c5a6d" stroke-width="2.4"/>
+                <path d="M82 118 L72 136 L82 129 Z M90 118 L101 134 L93 129 Z" fill="url(#chrBow)" stroke="#9c5a6d" stroke-width="2.1" stroke-linejoin="round"/>
+                <circle cx="86" cy="113" r="5.5" fill="#ffe3e8" stroke="#9c5a6d" stroke-width="2.1"/>
+                <circle cx="86" cy="113" r="2" fill="#ffd76a"/>
               </g>
-              <path d="M105 151 C95 158 84 154 77 145 C72 137 79 129 87 133 C94 137 101 144 112 146 Z" fill="url(#chrFur)" stroke="#7a5262" stroke-width="3" stroke-linejoin="round"/>
-              <path d="M82 135 Q85 139 88 142 M87 132 Q89 137 93 140" fill="none" stroke="#7a5262" stroke-width="1.7" stroke-linecap="round" opacity=".42"/>
-              <path d="M155 150 C166 154 176 148 183 139 C189 131 181 123 173 128 C165 134 158 142 146 144 Z" fill="url(#chrFur)" stroke="#7a5262" stroke-width="3" stroke-linejoin="round"/>
-              <path d="M178 130 Q175 135 172 138 M183 134 Q179 138 176 141" fill="none" stroke="#7a5262" stroke-width="1.7" stroke-linecap="round" opacity=".42"/>
-              <g class="mascot-star">
-                <path d="M199 122 L205.2 137.5 L221.8 138.6 L209 149.2 L213.1 165.4 L199 156.5 L184.9 165.4 L189 149.2 L176.2 138.6 L192.8 137.5 Z" fill="url(#chrStar)" stroke="#9a6a35" stroke-width="2.6" stroke-linejoin="round" filter="url(#chrGlow)"/>
-                <ellipse cx="194" cy="140" rx="3.8" ry="2" fill="#fff" opacity=".55" transform="rotate(-25 194 140)"/>
-              </g>
-              <path class="twinkle t1" d="M42 76 l4.5 11 11 4.5 -11 4.5 -4.5 11 -4.5 -11 -11 -4.5 11 -4.5z" fill="#ffd76a"/>
-              <path class="twinkle t2" d="M224 66 l3.5 8.5 8.5 3.5 -8.5 3.5 -3.5 8.5 -3.5 -8.5 -8.5 -3.5 8.5 -3.5z" fill="#8fe3c8"/>
-              <path class="twinkle" d="M60 184 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#ff9fb4"/>
-              <circle cx="226" cy="190" r="2.4" fill="#ffe7a4" class="twinkle t2"/>
-              <circle cx="47" cy="126" r="1.8" fill="#b7a4ff" class="twinkle"/>
+              <path class="twinkle t1" d="M22 77 l4.5 11 11 4.5 -11 4.5 -4.5 11 -4.5 -11 -11 -4.5 11 -4.5z" fill="#ffd76a"/>
+              <path class="twinkle t2" d="M239 92 l3.5 8.5 8.5 3.5 -8.5 3.5 -3.5 8.5 -3.5 -8.5 -8.5 -3.5 8.5 -3.5z" fill="#8fe3c8"/>
+              <path class="twinkle" d="M232 157 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#ff9fb4"/>
+              <circle cx="25" cy="148" r="2.6" fill="#b7a4ff" class="twinkle t2"/>
+              <circle cx="236" cy="188" r="2.2" fill="#ffe7a4" class="twinkle"/>
             </svg>
           </div>
 
@@ -740,6 +696,6 @@
     <div class="noscript">请启用 JavaScript 查看北京时间实时倒计时与给佳佳的小惊喜；2027 新年快乐！</div>
   </noscript>
 
-  <script src="./app.js?v=54" defer></script>
+  <script src="./app.js?v=55" defer></script>
 </body>
 </html>

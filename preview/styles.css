@@ -457,8 +457,8 @@ main {
   overflow: visible;
   animation: mascotFloat 3.6s ease-in-out infinite alternate;
 }
-.mascot-ear.ear-left { transform-origin: 110px 96px; animation: earLeft 3.8s ease-in-out infinite; }
-.mascot-ear.ear-right { transform-origin: 150px 96px; animation: earRight 3.8s ease-in-out infinite; }
+.mascot-ear.ear-left { transform-origin: 112px 108px; animation: earLeft 3.8s ease-in-out infinite; }
+.mascot-ear.ear-right { transform-origin: 148px 108px; animation: earRight 3.8s ease-in-out infinite; }
 .mascot-cheer .mascot-eye { animation: none; }
 .mascot-svg { filter: drop-shadow(0 9px 11px rgba(74, 43, 58, .10)); }
 .mascot-eye { transform-box: fill-box; transform-origin: center; animation: blink 4.8s infinite; }
