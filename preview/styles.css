@@ -3394,16 +3394,20 @@ body.celebrating .surprise-section { background: linear-gradient(180deg, rgba(25
   height: auto;
 }
 
-/* 信纸正文：两段连续祝福，两端对齐满行，避免右侧参差 */
-.letter-inner .letter-flow {
+/* 信纸正文：按句分段，自然满行换行；整行两端对齐，末行自然居左 */
+.letter-inner .letter-para {
   text-align: justify;
-  text-align-last: justify;
+  text-align-last: left;
+  -webkit-text-align-last: left;
   text-justify: inter-ideograph;
-  -webkit-text-align-last: justify;
-  text-wrap: balance;
+  text-wrap: wrap;
   line-break: strict;
   word-break: normal;
-  text-indent: 2em;
+  word-break: auto-phrase;
   letter-spacing: .008em;
+  text-indent: 2em;
 }
-.letter-inner .letter-flow + .letter-flow { margin-top: 2px; }
+
+@media (max-width: 380px) {
+  .letter-inner .letter-para { letter-spacing: -0.02em; }
+}
