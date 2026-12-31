@@ -1087,7 +1087,7 @@
       if (!btn) return;
       btn.setAttribute('aria-pressed', musicOn ? 'true' : 'false');
       btn.textContent = musicOn ? '❚❚ 暂停音乐盒' : '♫ 打开新年音乐盒';
-      if (hint) hint.textContent = musicOn ? '正在播放 · 原创八音盒曲（3/4 拍）' : '原创八音盒曲 · 3/4 拍 · 可随时关闭';
+      if (hint) hint.textContent = musicOn ? '正在播放' : '轻柔的八音盒旋律';
     }
 
     function setEnabled(v) {
@@ -2284,13 +2284,6 @@
 
   /* ---------------- 初始化 ---------------- */
   function init() {
-    if (PREVIEW_BUILD) {
-      var badge = document.createElement('div');
-      badge.className = 'preview-badge';
-      badge.textContent = FORCE_LOCKED ? '本机可看版 · 锁定预览' : '本机可看版 · 提前预览';
-      document.body.appendChild(badge);
-    }
-
     if (els.surpriseCta) {
       els.surpriseCta.addEventListener('click', function () {
         if (!state.unlocked) {
