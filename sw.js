@@ -2,7 +2,7 @@
    - 仅缓存同源核心静态资源；不依赖任何外部 CDN
    - 页面/样式/脚本/图标/封面预缓存，断网或弱网也能秒开
 */
-var CORE_CACHE = 'ny2027-core-v44';
+var CORE_CACHE = 'ny2027-core-v45';
 var CORE_ASSETS = [
   './',
   './index.html',
@@ -17,7 +17,8 @@ var CORE_ASSETS = [
 
 function absoluteList(list) {
   return list.map(function (item) {
-    return new URL(item, self.registration.scope).toString();
+    var url = new URL(item, self.registration.scope).toString();
+    return new Request(url, { cache: 'reload' });
   });
 }
 
