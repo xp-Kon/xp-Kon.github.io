@@ -1268,18 +1268,31 @@
     });
 
     /* 声音与音乐盒 */
+    var musicUserPaused = false;
     var soundBtn = document.getElementById('soundBtn');
     if (soundBtn) {
       soundBtn.addEventListener('click', function () {
         sound.setEnabled(!sound.isEnabled());
+        if (sound.isEnabled()) {
+          musicUserPaused = false;
+          sound.startMusic();
+        }
       }, false);
     }
     var musicBtn = document.getElementById('musicBtn');
     if (musicBtn) {
       musicBtn.addEventListener('click', function () {
-        sound.toggleMusic();
+        musicUserPaused = !sound.toggleMusic();
       }, false);
     }
+    function autoStartBgm(ev) {
+      var target = ev && ev.target;
+      if (target && target.closest && (target.closest('#musicBtn') || target.closest('#soundBtn'))) return;
+      if (musicUserPaused || !sound.isEnabled() || sound.isMusicOn()) return;
+      sound.startMusic();
+    }
+    document.addEventListener('pointerdown', autoStartBgm, true);
+    document.addEventListener('click', autoStartBgm, true);
     sound.syncUI();
 
     /* 小兔子彩蛋 */
