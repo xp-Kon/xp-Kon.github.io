@@ -1231,7 +1231,19 @@
     { tag: '上上签 · 晴朗', title: '前程很明朗', text: '想去的地方都晴朗，想做的事都值得，想见的人都在身边！', yi: '看远方', ji: '回头看' },
     { tag: '上上签 · 彩蛋', title: '岁岁有小惊喜', text: '如果 2027 有惊喜，希望它第一个认出佳佳！', yi: '期待', ji: '焦虑' },
     { tag: '上上签 · 温柔', title: '被温柔包围', text: '愿总有人认真听你讲话，把你的小情绪放在心上！', yi: '被爱', ji: '委屈自己' },
-    { tag: '上上签 · 自在', title: '自在如风', text: '愿你忙的时候有方向，闲的时候有热爱，做自己就很好！', yi: '做自己', ji: '比较' }
+    { tag: '上上签 · 自在', title: '自在如风', text: '愿你忙的时候有方向，闲的时候有热爱，做自己就很好！', yi: '做自己', ji: '比较' },
+    { tag: '上上签 · 顺意', title: '事事都顺意', text: '愿佳佳想吃的店不用排太久，想去的远方都有好天气！', yi: '出门', ji: '纠结' },
+    { tag: '上上签 · 小确幸', title: '日常有小甜', text: '愿你在普通的一天里，也能遇到奶茶半价、刚好赶上电梯这样的小开心！', yi: '发现美好', ji: '忽略自己' },
+    { tag: '上上签 · 元气', title: '每天有元气', text: '愿你睡醒精神满满，晒到太阳心情亮亮，吃嘛嘛香，干嘛嘛顺！', yi: '早睡', ji: '内耗' },
+    { tag: '上上签 · 有靠山', title: '身后有靠山', text: '愿你往前走时有人同行，偶尔回头时也有人一直在！', yi: '靠近温暖', ji: '独自硬扛' },
+    { tag: '上上签 · 财气', title: '钱包鼓鼓的', text: '愿佳佳钱包鼓鼓，想买的不用犹豫，存下的都变成底气！', yi: '存钱', ji: '冲动消费' },
+    { tag: '上上签 · 花期', title: '自己的花期', text: '不必赶在别人的时间表里开放，佳佳有自己的节奏和花期！', yi: '慢慢来', ji: '焦虑' },
+    { tag: '上上签 · 闪光', title: '天生就闪亮', text: '不用等谁认可，佳佳认真生活的样子本来就很漂亮！', yi: '打扮自己', ji: '看轻自己' },
+    { tag: '上上签 · 福气', title: '福气排排坐', text: '愿好运像小兔子一样蹦进你怀里，一整个 2027 都赶不走！', yi: '接好运', ji: '错过惊喜' },
+    { tag: '上上签 · 陪伴', title: '身边有陪伴', text: '愿你想吐槽的时候有人接话，想安静的时候也有人懂你！', yi: '聊聊天', ji: '憋心里' },
+    { tag: '上上签 · 健康', title: '身体很争气', text: '愿佳佳吃好睡好，换季不感冒，每天都有好精神！', yi: '喝热水', ji: '透支自己' },
+    { tag: '上上签 · 锦鲤', title: '锦鲤附体啦', text: '抽奖随心、抢券顺利，好运气总是第一个想到佳佳！', yi: '碰碰运气', ji: '犹豫' },
+    { tag: '上上签 · 安心', title: '心里很踏实', text: '愿日子稳稳当当，心里踏踏实实，所有小烦恼都自动绕路！', yi: '休息', ji: '胡思乱想' }
   ];
 
   function protectWords(text, words) {
@@ -1368,7 +1380,25 @@
     var modalHint = document.getElementById('fortuneModalHint');
     var modalAccept = document.getElementById('modalAccept');
 
-    var drawCount = 0, lastFortune = -1, drawing = false, drawTimer = 0;
+    var drawCount = 0, lastFortune = -1, drawing = false, drawTimer = 0, drawBag = [];
+
+    function nextFortuneIndex() {
+      if (!drawBag.length) {
+        drawBag = FORTUNES.map(function (_, i) { return i; });
+        for (var i = drawBag.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = drawBag[i];
+          drawBag[i] = drawBag[j];
+          drawBag[j] = tmp;
+        }
+        if (drawBag.length > 1 && drawBag[drawBag.length - 1] === lastFortune) {
+          var t = drawBag[0];
+          drawBag[0] = drawBag[drawBag.length - 1];
+          drawBag[drawBag.length - 1] = t;
+        }
+      }
+      return drawBag.pop();
+    }
 
     function applyFortune(f) {
       drawCount++;
@@ -1393,9 +1423,7 @@
 
     function finishFortuneDraw() {
       if (!drawing) return;
-      var idx;
-      do { idx = Math.floor(Math.random() * FORTUNES.length); }
-      while (idx === lastFortune && FORTUNES.length > 1);
+      var idx = nextFortuneIndex();
       lastFortune = idx;
       applyFortune(FORTUNES[idx]);
       if (modalResult) {
