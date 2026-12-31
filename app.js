@@ -1308,11 +1308,21 @@
       '偷偷告诉你：好运会先敲佳佳的门！'
     ];
     var mascotSeq = 0, hopTimer = 0;
+    var mascotHintTimer = 0;
+    if (mascotBubble) {
+      mascotHintTimer = setTimeout(function () {
+        if (mascotSeq || !mascotBubble) return;
+        mascotBubble.textContent = '可以点她哦~';
+        mascotBubble.classList.add('is-hint', 'is-show');
+      }, 450);
+    }
     if (mascotBtn) {
       mascotBtn.addEventListener('click', function () {
         var line = MASCOT_LINES[mascotSeq % MASCOT_LINES.length];
         mascotSeq++;
+        clearTimeout(mascotHintTimer);
         if (mascotBubble) {
+          mascotBubble.classList.remove('is-hint');
           mascotBubble.textContent = line;
           mascotBubble.classList.remove('is-show');
           void mascotBubble.offsetWidth;
