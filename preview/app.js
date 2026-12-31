@@ -1254,7 +1254,7 @@
     { cls: 'letter-para', text: protectWords('祝我们都有幸福：有好好吃饭的时间，有想见就能见的人，有说走就走的勇气。', ['好好吃饭', '想见', '说走就走', '勇气']) },
     { cls: 'letter-para', text: protectWords('愿四季如常，安稳无忧，美好的事物都会在新年里如约而至！', ['四季如常', '安稳无忧', '美好的事物', '都会', '如约而至']) },
     { cls: 'letter-para', text: protectWords('此刻、来年，都幸福；', ['此刻', '来年', '幸福']) },
-    { cls: 'letter-para', text: protectWords('新年、你我、共平安！', ['共平安']) },
+    { cls: 'letter-para', text: protectWords('新年、你我、共胜意！', ['共胜意']) },
     { cls: 'letter-sign', text: '一个希望你新年开心的人' },
     { cls: 'letter-date', text: '2026 年 12 月 31 日 · 夜' }
   ];
@@ -2113,7 +2113,7 @@
       textCenter('此刻、来年，都幸福；', 1309, font(700, 43, true), goldGrad(1270, 1320), {
         shadowColor: 'rgba(26, 0, 4, .5)', shadowBlur: 12, shadowOffsetY: 4
       });
-      textCenter('新年、你我、共平安！', 1370, font(700, 43, true), goldGrad(1330, 1380), {
+      textCenter('新年、你我、共胜意！', 1370, font(700, 43, true), goldGrad(1330, 1380), {
         shadowColor: 'rgba(26, 0, 4, .5)', shadowBlur: 12, shadowOffsetY: 4
       });
 
