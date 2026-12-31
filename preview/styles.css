@@ -2625,6 +2625,7 @@ body.celebrating .footer-tiny { color: rgba(255, 255, 255, .58); }
   .hero { padding: 10px max(12px, env(safe-area-inset-right, 0px)) 26px max(12px, env(safe-area-inset-left, 0px)); }
   .hero-card { padding: 26px 16px 24px; border-radius: 28px; }
   body.celebrating .hero-card { padding: 14px 6px 18px; }
+  body.celebrating .celebrate-view { padding-left: 16px; padding-right: 16px; }
   .tape { width: 68px; height: 20px; top: -10px; }
   .tape-l { left: 26px; }
   .tape-r { right: 26px; }
