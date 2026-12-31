@@ -1,0 +1,26 @@
+{
+  "name": "佳佳 · 2027 跨年小屋",
+  "short_name": "2027 跨年",
+  "description": "佳佳专属的北京时间 2027 跨年倒计时、新年烟花、上上签、九宫格好运卡与零点信。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1a1038",
+  "theme_color": "#1a1038",
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

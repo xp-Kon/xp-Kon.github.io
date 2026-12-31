@@ -31,6 +31,7 @@
     return out;
   }
   var PREVIEW_BUILD = window.__NY_LOCAL_PREVIEW__ === true;
+  var DEMO_BUILD = window.__NY_DEMO__ === true; // 进度演示：直接展示跨年倒计时结束后的庆祝画面
   var query = PREVIEW_BUILD ? parseQuery() : {}; // 上线不可看版：忽略 ?preview / ?at 等预览参数
   var FORCE_LOCKED = PREVIEW_BUILD && query.locked === '1'; // 本机可看版也可加 ?locked=1 检查锁定态
 
@@ -2357,7 +2358,7 @@
     setInterval(tick, 250);
 
     // 仅本机可看版支持预览参数：?preview=1 直接看祝福；?at=... 模拟时间；?locked=1 强制锁定
-    if (PREVIEW_BUILD && query.preview === '1' && state.unlocked) {
+    if (PREVIEW_BUILD && (query.preview === '1' || DEMO_BUILD) && state.unlocked) {
       if (state.celebrating) {
         state.preview = true;
         if (els.backBtn) els.backBtn.hidden = false;
